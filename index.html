@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lottószám-generátor</title>
+<meta name="description" content="Véletlen lottószámok ötös-, hatos-, skandináv lottóhoz, Eurojackpothoz, EuroMillionshöz, UK Lottóhoz és Set For Life-hoz. Helyben, a böngészőben fut.">
+<meta name="theme-color" content="#1d2a5b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lottó">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Lottószám-generátor</h1>
+    <p>Véletlen számok a kiválasztott lottójátékhoz: szelvényenként ismétlődés nélküli fő számok, és ahol a játékban van, külön húzott pótszámok. Minden szelvénynél a húzást a megadott számszor megismétli, és az utolsót tartja meg – ugyanúgy, mint az eredeti Python, Swift és Go program.</p>
+    <p class="sub">A számokat a böngésző kriptográfiai véletlenszám-generátora adja; semmi nem kerül fel sehova.</p>
+    <div class="install" id="install">Telepítés iPhone-ra: Safari → Megosztás gomb → <b>Főképernyőhöz adás</b>.</div>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <form class="wrap panel" id="form" autocomplete="off">
+    <fieldset>
+      <legend>Játék</legend>
+      <div class="games" id="games"></div>
+      <p class="rule" id="rule"></p>
+    </fieldset>
+    <div class="pair">
+      <label class="field">Szelvények száma <input id="tickets" type="number" inputmode="numeric" min="1" max="100" value="13" required></label>
+      <label class="field">Ismétlés szelvényenként <input id="reps" type="number" inputmode="numeric" min="1" max="10000" value="210" required></label>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+    <div class="actions"><button class="btn" id="go" type="submit">Sorsolás</button></div>
+  </form>
+</section>
+
+<section class="band results" id="results" hidden aria-live="polite">
+  <div class="wrap">
+    <div class="res-head">
+      <h2 id="res-title"></h2>
+      <div class="res-actions">
+        <button class="btn sec" id="copy" type="button">Másolás</button>
+        <button class="btn" id="again" type="button">Új sorsolás</button>
+      </div>
+    </div>
+    <p class="hint" id="copied" hidden>A számok a vágólapra kerültek.</p>
+    <ol class="tickets" id="list"></ol>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <h2>A játékok</h2>
+    <div class="scroll"><table id="rules"><thead><tr><th>Játék</th><th>Fő számok</th><th>Pótszámok</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint">A fő számok és a pótszámok külön húzásból jönnek, ezért ugyanaz a szám mindkettőben előfordulhat. A program a számokat ugyanúgy állítja elő, mint az eredetiek: húz egy számot, és ha már szerepelt, újat húz.</p>
+  </div>
+</section>
+</main>
+<footer class="band"><div class="wrap">Lottószám-generátor · az eredeti Python, Swift és Go programok a repó <code>tools/</code> mappájában.</div></footer>
+<script type="module" src="/src/ui/main.ts"></script>
+</body>
+</html>

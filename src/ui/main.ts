@@ -2,7 +2,7 @@ import './style.css';
 import { GAMES, gameById, generate, validate, toText, MAX_TICKETS, MAX_REPETITIONS, type Game, type Ticket } from '../lotto/lotto';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const STORE = 'lotto:v1';
+const STORE = 'lotto:v2'; // v2: new defaults (1 ticket, 13 repetitions)
 
 let game: Game = GAMES[0];
 let last: { game: Game; tickets: Ticket[]; reps: number } | null = null;

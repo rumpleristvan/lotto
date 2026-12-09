@@ -7,7 +7,7 @@ Véletlen lottószámok a kiválasztott játékhoz, szelvényenként. Ugyanazt c
 ## Mit csinál?
 
 - Játék kiválasztása: Ötöslottó, Hatoslottó, Skandináv lottó, Eurojackpot, EuroMillions, UK Lotto, Set For Life.
-- Szelvények száma (1–100) és **ismétlés szelvényenként** (1–10 000): minden szelvénynél a húzást ennyiszer megismétli, és az utolsót tartja meg – ahogy az eredeti programok.
+- Szelvények száma (1–100) és **ismétlés szelvényenként** (1–10 000): minden szelvénynél a húzást ennyiszer megismétli, és az utolsót tartja meg.
 - A fő számok ismétlődés nélkül, rendezve; a pótszámok (Eurojackpot, EuroMillions, Set For Life) külön húzásból.
 - A számok lottógolyókként jelennek meg, és egy gombbal szövegként a vágólapra másolhatók.
 - A választott játékot és a két számot megjegyzi a következő megnyitásra.

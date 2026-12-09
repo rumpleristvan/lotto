@@ -19,7 +19,7 @@
 <header class="band">
   <div class="wrap">
     <h1>Lottószám-generátor</h1>
-    <p>Véletlen számok a kiválasztott lottójátékhoz: szelvényenként ismétlődés nélküli fő számok, és ahol a játékban van, külön húzott pótszámok. Minden szelvénynél a húzást a megadott számszor megismétli, és az utolsót tartja meg – ugyanúgy, mint az eredeti Python, Swift és Go program.</p>
+    <p>Véletlen számok a kiválasztott lottójátékhoz: szelvényenként ismétlődés nélküli fő számok, és ahol a játékban van, külön húzott pótszámok. Minden szelvénynél a húzást a megadott számszor megismétli, és az utolsót tartja meg.</p>
     <p class="sub">A számokat a böngésző kriptográfiai véletlenszám-generátora adja; semmi nem kerül fel sehova.</p>
     <div class="install" id="install">Telepítés iPhone-ra: Safari → Megosztás gomb → <b>Főképernyőhöz adás</b>.</div>
   </div>
@@ -34,8 +34,8 @@
       <p class="rule" id="rule"></p>
     </fieldset>
     <div class="pair">
-      <label class="field">Szelvények száma <input id="tickets" type="number" inputmode="numeric" min="1" max="100" value="13" required></label>
-      <label class="field">Ismétlés szelvényenként <input id="reps" type="number" inputmode="numeric" min="1" max="10000" value="210" required></label>
+      <label class="field">Szelvények száma <input id="tickets" type="number" inputmode="numeric" min="1" max="100" value="1" required></label>
+      <label class="field">Ismétlés szelvényenként <input id="reps" type="number" inputmode="numeric" min="1" max="10000" value="13" required></label>
     </div>
     <div class="err" id="err" role="alert"></div>
     <div class="actions"><button class="btn" id="go" type="submit">Sorsolás</button></div>

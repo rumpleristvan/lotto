@@ -27,7 +27,7 @@
 
 <main>
 <section class="band">
-  <form class="wrap panel" id="form" autocomplete="off">
+  <form class="wrap panel" id="form" autocomplete="off" novalidate>
     <fieldset>
       <legend>Játék</legend>
       <div class="games" id="games"></div>
@@ -51,7 +51,7 @@
         <button class="btn" id="again" type="button">Új sorsolás</button>
       </div>
     </div>
-    <p class="hint" id="copied" hidden>A számok a vágólapra kerültek.</p>
+    <p class="hint" id="copied" role="status" hidden></p>
     <ol class="tickets" id="list"></ol>
   </div>
 </section>

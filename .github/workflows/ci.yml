@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.workflow }}-${{ github.ref }} # a pull request must not cancel the deploy of main
   cancel-in-progress: true
 
 jobs:

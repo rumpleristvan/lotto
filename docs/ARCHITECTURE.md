@@ -29,13 +29,19 @@ A `generate()` és a `drawUnique()` paraméterként kapja a véletlenszám-forr�
 - A választott játékot, a szelvényszámot és az ismétlést a böngésző helyi tárolójába menti (`localStorage`).
 - iPhone-on telepítési tipp, és a service worker regisztrálása (offline működés).
 
-## Tesztek (`tests/unit/lotto.test.ts`)
+## `public/sw.js`
+
+- Az első megnyitáskor az egész appot elmenti (a hashelt JS/CSS neveket az `index.html`-ből olvassa ki), így utána offline is indul.
+- Csak a `lotto-` kezdetű gyorsítótárakat törli, mert a `rumpleristvan.github.io` címen futó appok közös tárolót használnak. Szerverhibát nem ment el.
+
+## Tesztek (`tests/unit/`)
 
 - a játékszabályok pontosan egyeznek az eredeti programokéval;
 - a kriptográfiai generátor tartományon belül marad, minden értéket kiad, és khi-négyzet próbával egyenletes;
 - minden játéknál 500-500 húzás: a számok különbözőek, rendezettek, tartományon belüliek;
 - az ismétlés valóban megtörténik, és a megtartott szelvény az utolsó húzás (rögzített kezdőértékkel kézzel ellenőrizve);
-- a hibás bemenetet elutasítja, a szöveges lista formátuma helyes.
+- a hibás bemenetet elutasítja, a szöveges lista formátuma helyes;
+- `sw.test.ts`: a service worker telepítése, takarítása és viselkedése hálózati és szerverhibánál.
 
 ## Az eredeti programok (`tools/`)
 

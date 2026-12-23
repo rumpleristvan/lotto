@@ -38,7 +38,14 @@ function draw() {
   const tickets = Number($<HTMLInputElement>('tickets').value);
   const reps = Number($<HTMLInputElement>('reps').value);
   const err = validate(tickets, reps);
-  if (err) { showErr(err); return; }
+  if (err) {
+    // drop the old tickets, so they can't be mistaken for a new draw, and bring the message into view
+    last = null;
+    $('results').hidden = true;
+    showErr(err);
+    $('err').scrollIntoView({ block: 'center' });
+    return;
+  }
   save();
   const t = generate(game, tickets, reps);
   last = { game, tickets: t, reps };
@@ -82,21 +89,26 @@ $('again').addEventListener('click', draw);
 $('copy').addEventListener('click', async () => {
   if (!last) return;
   const text = toText(last.game, last.tickets, last.reps);
+  let ok = true;
   try {
     await navigator.clipboard.writeText(text);
   } catch {
     const ta = document.createElement('textarea');
     ta.value = text; document.body.append(ta); ta.select();
-    try { document.execCommand('copy'); } catch { /* ignore */ }
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
     ta.remove();
   }
+  $('copied').textContent = ok ? 'A számok a vágólapra kerültek.' : 'A másolás nem sikerült. Jelöld ki és másold ki a számokat kézzel.';
   $('copied').hidden = false;
 });
 
 // ---- remember settings ----
+let saved = { tickets: $<HTMLInputElement>('tickets').value, reps: $<HTMLInputElement>('reps').value }; // last valid values
 function save() {
+  const tickets = $<HTMLInputElement>('tickets').value, reps = $<HTMLInputElement>('reps').value;
+  if (!validate(Number(tickets), Number(reps))) saved = { tickets, reps };
   try {
-    localStorage.setItem(STORE, JSON.stringify({ game: game.id, tickets: $<HTMLInputElement>('tickets').value, reps: $<HTMLInputElement>('reps').value }));
+    localStorage.setItem(STORE, JSON.stringify({ game: game.id, ...saved }));
   } catch { /* storage is optional */ }
 }
 function load() {
@@ -104,8 +116,10 @@ function load() {
     const s = JSON.parse(localStorage.getItem(STORE) ?? 'null');
     if (!s) return;
     if (typeof s.game === 'string') selectGame(s.game);
-    if (typeof s.tickets === 'string') $<HTMLInputElement>('tickets').value = s.tickets;
-    if (typeof s.reps === 'string') $<HTMLInputElement>('reps').value = s.reps;
+    if (typeof s.tickets !== 'string' || typeof s.reps !== 'string' || validate(Number(s.tickets), Number(s.reps))) return;
+    saved = { tickets: s.tickets, reps: s.reps };
+    $<HTMLInputElement>('tickets').value = s.tickets;
+    $<HTMLInputElement>('reps').value = s.reps;
   } catch { /* ignore */ }
 }
 $<HTMLInputElement>('tickets').max = String(MAX_TICKETS);

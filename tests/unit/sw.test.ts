@@ -15,7 +15,11 @@ function worker(existing: string[] = []) {
     if (!store.has(name)) store.set(name, new Map());
     const m = store.get(name)!;
     return {
-      match: async (r: string | { url: string }) => m.get(abs(r))?.clone(),
+      match: async (r: string | { url: string }, o?: { ignoreVary?: boolean }) => {
+        const hit = m.get(abs(r));
+        // as in a browser: the page's request has an Origin header, the precached one had none
+        return hit?.headers.get('vary') === 'Origin' && !o?.ignoreVary ? undefined : hit?.clone();
+      },
       put: async (r: string | { url: string }, res: Response) => { m.set(abs(r), res); },
       addAll: async (rs: { url: string }[]) => { for (const r of rs) m.set(abs(r), await fetch(r)); },
     };
@@ -48,6 +52,14 @@ suite('service worker', () => {
     expect(await (await w.get('./')).text()).toBe(HTML);
     expect(await (await w.get('assets/index-abc.js', 'cors')).text()).toBe('file');
     expect(await (await w.get('assets/index-abc.css', 'cors')).text()).toBe('file');
+  });
+  it('finds the precached assets when the server sends Vary: Origin', async () => {
+    const w = worker();
+    w.net.reply = url => new Response(url.endsWith('.html') ? HTML : 'file', { headers: { vary: 'Origin' } });
+    await w.life('install');
+    w.net.reply = offline;
+    expect(await (await w.get('./')).text()).toBe(HTML);
+    expect(await (await w.get('assets/index-abc.js', 'cors')).text()).toBe('file');
   });
   it('deletes only its own old caches', async () => {
     const w = worker(['lotto-v3', 'watch-fit-v5', 'swim-fit-merger-v5', 'run-walk-run-v3']);

@@ -30,8 +30,8 @@ self.addEventListener('activate', e => {
 async function page(req) {
   const cache = await caches.open(CACHE);
   let res;
-  try { res = await fetch(req); } catch { return (await cache.match('./index.html')) ?? Response.error(); }
-  if (res.status >= 500) return (await cache.match('./index.html')) ?? res;
+  try { res = await fetch(req); } catch { return (await cache.match('./index.html', { ignoreVary: true })) ?? Response.error(); }
+  if (res.status >= 500) return (await cache.match('./index.html', { ignoreVary: true })) ?? res;
   const path = new URL(req.url).pathname, root = new URL('./', self.location.href).pathname;
   if (res.ok && (path === root || path === root + 'index.html')) await cache.put('./index.html', res.clone());
   return res;
@@ -40,7 +40,8 @@ async function page(req) {
 // hashed build assets: cache first
 async function asset(req) {
   const cache = await caches.open(CACHE);
-  const hit = await cache.match(req);
+  // The page requests assets with an Origin header, precache() without one: "Vary: Origin" must not cause a miss.
+  const hit = await cache.match(req, { ignoreVary: true });
   if (hit) return hit;
   const res = await fetch(req);
   if (res.ok) await cache.put(req, res.clone());
